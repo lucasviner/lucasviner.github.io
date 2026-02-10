@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas Viner | Data Science & Engineering</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Tech-Corporate Palette */
+            --bg-color: #0f172a;       /* Deep Slate Blue */
+            --card-bg: #1e293b;        /* Lighter Slate */
+            --text-primary: #f8fafc;   /* White-ish */
+            --text-secondary: #94a3b8; /* Muted Grey */
+            --accent: #38bdf8;         /* Sky Blue (Tech feel) */
+            --accent-glow: rgba(56, 189, 248, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Particle Background Container --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Behind everything */
+            top: 0;
+            left: 0;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, .mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: 0.3s;
+        }
+
+        a:hover {
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* --- Layout Utility --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1; /* Above particles */
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: 'Roboto Mono', monospace;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        .btn:hover {
+            background: var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- Sections --- */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 100%; /* Line fills rest of width */
+            height: 1px;
+            background: var(--text-secondary);
+            margin-left: 20px;
+            opacity: 0.3;
+        }
+
+        /* --- Experience/Projects Cards --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card .role-date {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* --- Skills --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* --- Contact --- */
+        .contact-links {
+            display: flex;
+            gap: 30px;
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .section-title::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+        
+        <section class="hero">
+            <h1 class="mono">Lucas F. Viner</h1>
+            <div class="subtitle mono">
+                I am a <span id="typewriter"></span>
+            </div>
+            <p>
+                Data Science & Engineering student at UPC. Motivated by the human impact behind technology, 
+                architecting scalable data systems and ML solutions.
+            </p>
+            <div>
+                <a href="#projects" class="btn">View Work</a>
+                <a href="https://github.com/lucasviner" target="_blank" class="btn">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title mono"><span style="color:var(--accent)">01.</span> Experience</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Incoming Data Scientist Intern</h3>
+                    <span class="role-date">Aily Labs | May 2026 - Aug 2026</span>
+                    <ul>
+                        <li>Joining the Data Science team to contribute to predictive analytics and ML-driven solutions.</li>
+                        <li>Focusing on translating operational needs into technical implementation.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Co-Founder & Software Engineer</h3>
+                    <span class="role-date">TomorrowLab Automation | 2025</span>
+                    <ul>
+                        <li>Co-founded an early-stage automation startup; took full ownership of technical strategy.</li>
+                        <li>Quadrupled production throughput by architecting an automated Python workflow.</li>
+                        <li>Deployed production-grade cloud infrastructure (monitoring, backups, reverse proxy).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title mono"><span style="color:var(--accent)">02.</span> Technical Projects</h2>
+            <div class="grid">
+                
+                <div class="card">
+                    <h3>Barcelona Housing MLOps</h3>
+                    <span class="role-date">PySpark, Airflow, MLflow</span>
+                    <ul>
+                        <li>Built an end-to-end Medallion Architecture pipeline (Landing, Formatted, Exploitation).</li>
+                        <li>Orchestrated daily runs with Airflow; enforced schema-on-write and polyglot persistence (Parquet + MongoDB).</li>
+                        <li>Developed a "Gentrification Early Warning System" using Spark ML pipelines.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Liver Disease Classification</h3>
+                    <span class="role-date">Scikit-learn, Cost-sensitive Learning</span>
+                    <ul>
+                        <li>Achieved 0.682 Macro F1-Score (top 20%) with an Extra Trees classifier.</li>
+                        <li>Resolved class imbalance using weighted loss, outperforming SMOTE.</li>
+                        <li>Optimized feature space by removing collinearity and normalizing skewed distributions.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title mono"><span style="color:var(--accent)">03.</span> Technologies</h2>
+            <div class="skills-container">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">PySpark</span>
+                <span class="skill-tag">Airflow</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">MLflow</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Scikit-learn</span>
+                <span class="skill-tag">C/C++</span>
+                <span class="skill-tag">Git/GitHub</span>
+            </div>
+        </section>
+
+        <section id="contact" style="text-align: center; padding-bottom: 100px;">
+            <h2 class="section-title mono" style="justify-content: center;">Get In Touch</h2>
+            <p style="margin-bottom: 30px; color: var(--text-secondary);">
+                I am currently open to new opportunities in Data Science and Data Engineering.
+            </p>
+            <div class="contact-links" style="justify-content: center;">
+                <a href="mailto:lucasviner@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/lucasviner"><i class="fab fa-github"></i></a>
+                <a href="www.linkedin.com/in/lucas-viner"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="mono" style="margin-top: 50px; font-size: 0.8rem; opacity: 0.5;">
+                Designed & Built by Lucas Viner
+            </p>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // --- 1. Particles Config (Subtle Tech) ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#38bdf8" }, /* Sky Blue Dots */
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#38bdf8",
+                    "opacity": 0.2, /* Very subtle lines */
+                    "width": 1
+                },
+                "move": { "enable": true, "speed": 2 }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" }, /* Connects on hover */
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                }
+            },
+            "retina_detect": true
+        });
+
+        // --- 2. Typewriter Effect ---
+        const textElement = document.getElementById('typewriter');
+        const phrases = ["Data Scientist.", "Data Engineer.", "Co-Founder."];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
+</body>
+</html>
